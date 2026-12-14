@@ -1410,6 +1410,556 @@ $$
 P_{S}(v) = \left( \frac{1}{4} + i, -\frac{3}{4} - \frac{1}{4}i, -\frac{1}{4} \right)
 $$
 
+---
+## Ejercicio 8
+Para determinar la matriz asociada a $P_{S}$ en las bases canónicas de los espacios vectoriales propuestos, tenemos que:
+1. Encontrar una base ortonormal del subespacio $S$.
+2. Determinar la proyección ortogonal de los vectores de las bases mencionadas (aplicar la transformación lineal a dichos vectores).
+3. Expresar las imágenes determinadas como coordenadas en la base propuesta (las canónicas en este caso, por lo que las coordenadas coinciden con los vectores) y formar la matriz correspondiente.
 
+### Parte 1
+1. Determinamos una base ortonormal del plano $S$:
+$$
+\begin{align}
+S &= \{ (x, y, z) \in \mathbb{R}^{3} : x - 2y + z = 0 \} \\
+&= \{ (x, y, z) \in \mathbb{R}^{3} : z = -x + 2y \} \\
+&= \{ (x, y, -x + 2y) \in \mathbb{R}^{3} : x, y \in \mathbb{R} \} \\
+&= [\{ (1, 0, -1), (0, 1, 2) \}]
+\end{align}
+$$
+$$
+\mathcal{B}_{Og} = \{ w_{1}, w_{2} \}
+$$
+$$
+w_{1} = (1, 0, -1)
+$$
+$$
+\begin{align}
+w_{2} &= (0, 1, 2) - \frac{\langle (0, 1, 2), (1, 0, -1) \rangle}{\langle (1, 0, -1), (1, 0, -1) \rangle} \cdot (1, 0, -1) \\
+&= (0, 1, 2) - \frac{(-2)}{2} \cdot (1, 0, -1) \\
+&= (0, 1, 2) + \cdot (1, 0, -1) \\
+&= (1, 1, 1)
+\end{align}
+$$
+$$
+\implies \mathcal{B}_{Og} = \{ (1, 0, -1), (1, 1, 1) \}
+$$
 
+Sabemos que $||(1, 0, -1)|| = \sqrt{ 2 }$, resta encontrar $||(1, 1, 1)||$:
+$$
+||(1, 1, 1)|| = \sqrt{ \langle (1, 1, 1), (1, 1, 1) \rangle } = \sqrt{ 3 }
+$$
 
+Finalmente, encontramos la base ortonormal:
+$$
+\begin{align}
+\mathcal{B}_{On} &= \left\{  \frac{1}{||w_{1}||} \cdot w_{1}, \frac{1}{||w_{1}||} \cdot w_{2}  \right\} \\
+&= \left\{  \frac{1}{\sqrt{ 2 }} \cdot (1, 0, -1), \frac{1}{\sqrt{ 3 }} \cdot (1, 1, 1)  \right\} \\
+&= \left\{  \left( \frac{1}{\sqrt{ 2 }}, 0, -\frac{1}{\sqrt{ 2 }} \right), \left( \frac{1}{\sqrt{ 3 }}, \frac{1}{\sqrt{ 3 }}, \frac{1}{\sqrt{ 3 }} \right)  \right\}
+\end{align}
+$$
+
+2. Calculamos la proyección ortogonal de los vectores de la base canónica de $\mathbb{R}^{3}$ sobre el subespacio $S$:
+$$
+\begin{align}
+P_{S}(1, 0, 0) &= \sum_{i = 1}^{2} \left\langle (1, 0, 0), s_{i} \right\rangle \cdot s_{i}, s_{i} \in \mathcal{B}_{On} \\
+&= \left\langle (1, 0, 0), \left( \frac{1}{\sqrt{ 2 }}, 0, -\frac{1}{\sqrt{ 2 }} \right) \right\rangle \cdot \left( \frac{1}{\sqrt{ 2 }}, 0, -\frac{1}{\sqrt{ 2 }} \right) + \left\langle (1, 0, 0), \left( \frac{1}{\sqrt{ 3 }}, \frac{1}{\sqrt{ 3 }}, \frac{1}{\sqrt{ 3 }} \right) \right\rangle \cdot \left( \frac{1}{\sqrt{ 3 }}, \frac{1}{\sqrt{ 3 }}, \frac{1}{\sqrt{ 3 }} \right) \\
+&= \frac{1}{\sqrt{ 2 }} \cdot \left( \frac{1}{\sqrt{ 2 }}, 0, -\frac{1}{\sqrt{ 2 }} \right) + \frac{1}{\sqrt{ 3 }} \cdot \left( \frac{1}{\sqrt{ 3 }}, \frac{1}{\sqrt{ 3 }}, \frac{1}{\sqrt{ 3 }} \right) \\
+&= \left( \frac{1}{2}, 0, -\frac{1}{2} \right) + \left( \frac{1}{3}, \frac{1}{3}, \frac{1}{3} \right) \\
+&= \left( \frac{5}{6}, \frac{1}{3}, -\frac{1}{6} \right)
+\end{align}
+$$
+$$
+\begin{align}
+P_{S}(0, 1, 0) &= \sum_{i = 1}^{2} \left\langle (0, 1, 0), s_{i} \right\rangle \cdot s_{i}, s_{i} \in \mathcal{B}_{On} \\
+&= \left\langle (0, 1, 0), \left( \frac{1}{\sqrt{ 2 }}, 0, -\frac{1}{\sqrt{ 2 }} \right) \right\rangle \cdot \left( \frac{1}{\sqrt{ 2 }}, 0, -\frac{1}{\sqrt{ 2 }} \right) + \left\langle (0, 1, 0), \left( \frac{1}{\sqrt{ 3 }}, \frac{1}{\sqrt{ 3 }}, \frac{1}{\sqrt{ 3 }} \right) \right\rangle \cdot \left( \frac{1}{\sqrt{ 3 }}, \frac{1}{\sqrt{ 3 }}, \frac{1}{\sqrt{ 3 }} \right) \\
+&= 0 \cdot \left( \frac{1}{\sqrt{ 2 }}, 0, -\frac{1}{\sqrt{ 2 }} \right) + \frac{1}{\sqrt{ 3 }} \cdot \left( \frac{1}{\sqrt{ 3 }}, \frac{1}{\sqrt{ 3 }}, \frac{1}{\sqrt{ 3 }} \right) \\
+&= \left( \frac{1}{3}, \frac{1}{3}, \frac{1}{3} \right)
+\end{align}
+$$
+$$
+\begin{align}
+P_{S}(0, 0, 1) &= \sum_{i = 1}^{2} \left\langle (0, 0, 1), s_{i} \right\rangle \cdot s_{i}, s_{i} \in \mathcal{B}_{On} \\
+&= \left\langle (0, 0, 1), \left( \frac{1}{\sqrt{ 2 }}, 0, -\frac{1}{\sqrt{ 2 }} \right) \right\rangle \cdot \left( \frac{1}{\sqrt{ 2 }}, 0, -\frac{1}{\sqrt{ 2 }} \right) + \left\langle (0, 0, 1), \left( \frac{1}{\sqrt{ 3 }}, \frac{1}{\sqrt{ 3 }}, \frac{1}{\sqrt{ 3 }} \right) \right\rangle \cdot \left( \frac{1}{\sqrt{ 3 }}, \frac{1}{\sqrt{ 3 }}, \frac{1}{\sqrt{ 3 }} \right) \\
+&= \left( -\frac{1}{\sqrt{ 2 }} \right) \cdot \left( \frac{1}{\sqrt{ 2 }}, 0, -\frac{1}{\sqrt{ 2 }} \right) + \frac{1}{\sqrt{ 3 }} \cdot \left( \frac{1}{\sqrt{ 3 }}, \frac{1}{\sqrt{ 3 }}, \frac{1}{\sqrt{ 3 }} \right) \\
+&= \left( -\frac{1}{2}, 0, \frac{1}{2} \right) + \left( \frac{1}{3}, \frac{1}{3}, \frac{1}{3} \right) \\
+&= \left( -\frac{1}{6}, \frac{1}{3}, \frac{5}{6} \right)
+\end{align}
+$$
+
+3. Expresar la matriz asociada a $P_{S}$:
+Como trabajamos con la base canónica, no es necesario expresar las coordenadas de los vectores correspondientes (ya que las coordenadas coinciden con los vectores).
+
+En conclusión:
+$$
+_{\mathcal{C}}(P_{S})_{\mathcal{C}} = \begin{pmatrix}
+\frac{5}{6} & \frac{1}{3} & -\frac{1}{6} \\
+\frac{1}{3} & \frac{1}{3} & \frac{1}{3} \\
+-\frac{1}{6} & \frac{1}{3} & \frac{5}{6}
+\end{pmatrix}
+$$
+
+### Parte 2
+1. Determinamos una base ortonormal de la recta $S$:
+$$
+\begin{align}
+S &= \{ (x, y) \in \mathbb{R}^{2} : y = 3x \} \\
+&= \{ (x, 3x) \in \mathbb{R}^{2} : x, y \in \mathbb{R} \} \\
+&= [\{ (1, 3) \}]
+\end{align}
+$$
+Como tenemos un único vector, la base es ortogonal. Sin embargo, resta verificar que sea ortonormal.
+$$
+\mathcal{B}_{Og} = \{ (1, 3) \}
+$$
+
+Ahora, desarrollamos una base ortonormal:
+$$
+||(1, 3)|| = \sqrt{ \langle (1, 3), (1, 3) \rangle } = \sqrt{ 10 }
+$$
+$$
+\begin{align}
+\mathcal{B}_{On} &= \left\{  \frac{1}{||w_{1}||} \cdot w_{1}  \right\} \\
+&= \left\{  \frac{1}{\sqrt{ 10 }} \cdot (1, 3)  \right\} \\
+&= \left\{  \left( \frac{1}{\sqrt{ 10 }}, \frac{3}{\sqrt{ 10 }} \right)  \right\}
+\end{align}
+$$
+
+2. Calculamos la proyección ortogonal de los vectores de la base canónica de $\mathbb{R}^{3}$ sobre el subespacio $S$:
+$$
+\begin{align}
+P_{S}(1, 0) &= \left\langle (1, 0), \left( \frac{1}{\sqrt{ 10 }}, \frac{3}{\sqrt{ 10 }} \right) \right\rangle \cdot \left( \frac{1}{\sqrt{ 10 }}, \frac{3}{\sqrt{ 10 }} \right) \\
+&= \frac{1}{\sqrt{ 10 }} \cdot \left( \frac{1}{\sqrt{ 10 }}, \frac{3}{\sqrt{ 10 }} \right) \\
+&= \left( \frac{1}{10}, \frac{3}{10} \right)
+\end{align}
+$$
+$$
+\begin{align}
+P_{S}(0, 1) &= \left\langle (0, 1), \left( \frac{1}{\sqrt{ 10 }}, \frac{3}{\sqrt{ 10 }} \right) \right\rangle \cdot \left( \frac{1}{\sqrt{ 10 }}, \frac{3}{\sqrt{ 10 }} \right) \\
+&= \frac{3}{\sqrt{ 10 }} \cdot \left( \frac{1}{\sqrt{ 10 }}, \frac{3}{\sqrt{ 10 }} \right) \\
+&= \left( \frac{3}{10}, \frac{9}{10} \right)
+\end{align}
+$$
+
+3. Expresar la matriz asociada a $P_{S}$:
+Como trabajamos con la base canónica, no es necesario expresar las coordenadas de los vectores correspondientes (ya que las coordenadas coinciden con los vectores).
+
+En conclusión:
+$$
+_{\mathcal{C}}(P_{S})_{\mathcal{C}} = \begin{pmatrix}
+\frac{1}{10} & \frac{3}{10} \\
+\frac{3}{10} & \frac{9}{10}
+\end{pmatrix}
+$$
+
+---
+## Ejercicio 9
+### Parte 1
+Consideremos la base canónica
+$$
+\mathcal{C} = \{ 1, x, x^{2} \}
+$$
+Comencemos determinando una base ortogonal:
+$$
+\mathcal{B}_{Og} = \{ w_{1}, w_{2}, w_{3} \}
+$$
+$$
+w_{1} = 1
+$$
+$$
+\begin{align}
+w_{2} &= x - \frac{\langle x, 1 \rangle}{\langle 1, 1 \rangle} \cdot 1 \\
+&= x - \cancel{ \frac{0}{2} \cdot 1 } \\
+&= x
+\end{align}
+$$
+$$
+\begin{align}
+w_{3} &= x^{2} - \frac{\langle x^{2}, x \rangle}{\langle x, x \rangle} \cdot x - \frac{\langle x^{2}, 1 \rangle}{\langle 1, 1 \rangle} \cdot 1 \\
+&= x^{2} - \cancel{ \frac{0}{\frac{2}{3}} \cdot x } - \frac{\frac{2}{3}}{2} \cdot 1 \\
+&= x^{2} - \frac{1}{3}
+\end{align}
+$$
+
+Pasamos a encontrar una base ortonormal:
+$$
+||1|| = \sqrt{ 2 }
+$$
+$$
+||x|| = \frac{\sqrt{ 2 }}{\sqrt{ 3 }}
+$$
+$$
+\begin{align}
+||x^{2} - \frac{1}{3}|| &= \sqrt{ \left\langle x^{2} - \frac{1}{3}, x^{2} - \frac{1}{3} \right\rangle } \\
+&= \sqrt{ \int_{-1}^{1} x^{4} - \frac{2}{3}x^{2} + \frac{1}{9} dx } \\
+&= \sqrt{ \int_{-1}^{1} x^{4} dx - \frac{2}{3} \cdot \int_{-1}^{1} x^{2} dx + \frac{1}{9} \cdot \int_{-1}^{1} 1 dx } \\
+&= \sqrt{ \frac{x^{5}}{5} |_{-1}^{1} - \frac{2}{3} \cdot \frac{x^{3}}{3} |_{-1}^{1} + \frac{1}{9} \cdot x |_{-1}^{1} } \\
+&= \sqrt{ \frac{2}{5} - \frac{4}{9} + \frac{2}{9} } \\
+&= \sqrt{ \frac{8}{45} } \\
+&= \frac{2\sqrt{ 2 }}{3\sqrt{ 5 }}
+\end{align}
+$$
+
+$$
+\begin{align}
+\mathcal{B}_{On} &= \left\{  \frac{1}{||w_{1}||} \cdot w_{1}, \frac{1}{||w_{2}||} \cdot w_{2}, \frac{1}{||w_{3}||} \cdot w_{3}  \right\} \\
+&= \left\{  \frac{1}{\sqrt{ 2 }} \cdot 1, \frac{\sqrt{ 3 }}{\sqrt{ 2 }} \cdot x, \frac{3\sqrt{ 5 }}{2\sqrt{ 2 }} \cdot \left( x^{2} - \frac{1}{3} \right)  \right\} \\
+&= \left\{  \frac{1}{\sqrt{ 2 }}, \frac{\sqrt{ 3 }}{\sqrt{ 2 }} \cdot x, \frac{3\sqrt{ 5 }}{2\sqrt{ 2 }} \cdot x^{2} - \frac{\sqrt{ 5 }}{2\sqrt{ 2 }}  \right\}
+\end{align}
+$$
+
+### Parte 2
+Con la base ortonormal determinada en la parte 1, calculamos la proyección ortogonal del polinomio $x^{3}$ sobre el subespacio $\mathbb{R}_{2}[x]$:
+$$
+\begin{align}
+P_{S}(x^{3}) &= \sum_{i = 1}^{3} \left\langle x^{3}, s_{i} \right\rangle \cdot s_{i}, s_{i} \in \mathcal{B}_{On} \\
+&= \left\langle x^{3}, \frac{1}{\sqrt{ 2 }} \right\rangle \cdot \frac{1}{\sqrt{ 2 }} + \left\langle x^{3}, \frac{\sqrt{ 3 }}{\sqrt{ 2 }} \cdot x \right\rangle \cdot \frac{\sqrt{ 3 }}{\sqrt{ 2 }} \cdot x + \left\langle x^{3}, \frac{3\sqrt{ 5 }}{2\sqrt{ 2 }} \cdot x^{2} - \frac{\sqrt{ 5 }}{2\sqrt{ 2 }} \right\rangle \cdot \left( \frac{3\sqrt{ 5 }}{2\sqrt{ 2 }} \cdot x^{2} - \frac{\sqrt{ 5 }}{2\sqrt{ 2 }} \right)
+\end{align}
+$$
+$$
+\left\langle x^{3}, \frac{1}{\sqrt{ 2 }} \right\rangle = \frac{1}{\sqrt{ 2 }} \cdot \int_{-1}^{1} x^{3} dx = \frac{1}{\sqrt{ 2 }} \cdot \left( \frac{x^{4}}{4} |_{-1}^{1} \right) = \frac{1}{\sqrt{ 2 }} \cdot 0 = 0
+$$
+$$
+\left\langle x^{3}, \frac{\sqrt{ 3 }}{\sqrt{ 2 }} \cdot x \right\rangle = \frac{\sqrt{ 3 }}{\sqrt{ 2 }} \cdot \int_{-1}^{1} x^{4} dx = \frac{\sqrt{ 3 }}{\sqrt{ 2 }} \cdot \left( \frac{x^{5}}{5} |_{-1}^{1} \right) = \frac{\sqrt{ 3 }}{\sqrt{ 2 }} \cdot \frac{2}{5} = \frac{2\sqrt{ 3 }}{5\sqrt{ 2 }}
+$$
+$$
+\begin{align}
+\left\langle x^{3}, \frac{3\sqrt{ 5 }}{2\sqrt{ 2 }} \cdot x^{2} - \frac{\sqrt{ 5 }}{2\sqrt{ 2 }} \right\rangle &= \frac{3\sqrt{ 5 }}{2\sqrt{ 2 }} \cdot \int_{-1}^{1} x^{5} dx - \frac{\sqrt{ 5 }}{2\sqrt{ 2 }} \cdot \int_{-1}^{1} x^{3} dx \\
+&= \frac{3\sqrt{ 5 }}{2\sqrt{ 2 }} \cdot \left( \frac{x^{6}}{6} |_{-1}^{1} \right) - \frac{\sqrt{ 5 }}{2\sqrt{ 2 }} \cdot \left( \frac{x^{4}}{4} |_{-1}^{1} \right) \\
+&= \frac{3\sqrt{ 5 }}{2\sqrt{ 2 }} \cdot 0 - \frac{\sqrt{ 5 }}{2\sqrt{ 2 }} \cdot 0 \\
+&= 0
+\end{align}
+$$
+$$
+\begin{align}
+\implies P_{S}(x^{3}) &= \cancel{ 0 \cdot \frac{1}{\sqrt{ 2 }} } + \frac{2\sqrt{ 3 }}{5\sqrt{ 2 }} \cdot \frac{\sqrt{ 3 }}{\sqrt{ 2 }} \cdot x + \cancel{ 0 \cdot \left( \frac{3\sqrt{ 5 }}{2\sqrt{ 2 }} \cdot x^{2} - \frac{\sqrt{ 5 }}{2\sqrt{ 2 }} \right) } \\
+&= \frac{2 \cdot 3}{5 \cdot 2} \cdot x \\
+&= \frac{3}{5} \cdot x
+\end{align}
+$$
+
+En conclusión:
+$$
+P_{S}(x^{3}) = \frac{3}{5} \cdot x
+$$
+
+### Parte 3
+Desarrollemos la función propuesta:
+$$
+\begin{align}
+F(a, b, c) &= \int_{-1}^{1} (at^{2} + bt + c - t^{3})^{2} dt \\
+&= \int_{-1}^{1} a^{2}t^{4} + abt^{3} + act^{2} - at^{5} + abt^{3} + b^{2}t^{2} + bct - bt^{4} + act^{2} + bct + c^{2} - ct^{3} - at^{5} - bt^{4} - ct^{3} + t^{6} dt \\
+&= \int_{-1}^{1} t^{6} - 2at^{5} + (a^{2} - 2b)t^{4} + (2ab - 2c)t^{3} + (2ac + b^{2})t^{2} + 2bct + c^{2} dt \\
+&= \int_{-1}^{1} t^{6} dt - \cancel{ 2a \cdot \int_{-1}^{1} t^{5} dt } + (a^{2} - 2b) \cdot \int_{-1}^{1} t^{4} dt + \cancel{ (2ab - 2c) \cdot \int_{-1}^{1} t^{3} dt } + (2ac + b^{2}) \cdot \int_{-1}^{1} t^{2} dt + \cancel{ 2bc \cdot \int_{-1}^{1} t dt } + c^{2} \cdot \int_{-1}^{1} 1 dt \\
+&= \left( \frac{t^{7}}{7} |_{-1}^{1} \right) + (a^{2} - 2b) \cdot \left( \frac{t^{5}}{5} |_{-1}^{1} \right) + (2ac + b^{2}) \cdot \left( \frac{t^{3}}{3} |_{-1}^{1} \right) + c^{2} \cdot (t |_{-1}^{1}) \\
+&= \frac{2}{7} + \frac{2}{5} \cdot (a^{2} - 2b) + \frac{2}{3} \cdot (2ac + b^{2}) + 2c^{2}
+\end{align}
+$$
+
+CORRECCIÓN:
+Estudiemos la función presentada cuidadosamente:
+$$
+F(a, b, c) = \int_{-1}^{1} (at^{2} + bt + c - t^{3})^{2} dt
+$$
+Como vemos, $at^{2} + bt + c$ es un polinomio de segundo grado genérico: $v \in \mathbb{R}_{2}[t] \Longleftrightarrow v = at^{2} + bt + c, a, b, c \in \mathbb{R}$. Entonces, consideramos al subespacio de $\mathbb{R}_{3}[x]$ $S = \mathbb{R}_{2}[t]$.
+
+De esta forma, si llamamos $q(t) = at^{2} + bt + c$, minimizar la expresión integral anterior se corresponde con minimizar el cuadrado de la norma de la diferencia entre $q(t)$ y $t^{3}$ con el producto interno usual de integrales:
+$$
+F(a, b, c) = ||q(t) - t^{3}||^{2}, q(t) \in \mathbb{R}_{2}[t]
+$$
+
+Entonces, tenemos que encontrar el polinomio $q(t) \in \mathbb{R}_{2}[t]$ que esté a menor distancia posible del polinomio $t^{3}$.
+
+¿Cómo haremos esto? Básicamente, buscamos la proyección ortogonal de $t^{3}$ sobre el subespacio $S$. El polinomio $P_{S}(t^{3}) \in S$ es el polinomio de grado dos que minimiza la función presentada.
+
+Procedemos:
+1. Consideramos una base ortonormal de $S$.
+En este caso, ya fue determinada en la parte 1:
+$$
+\mathcal{B}_{On} = \left\{  \frac{1}{\sqrt{ 2 }}, \frac{\sqrt{ 3 }}{\sqrt{ 2 }} \cdot t, \frac{3\sqrt{ 5 }}{2\sqrt{ 2 }} \cdot t^{2} - \frac{\sqrt{ 5 }}{2\sqrt{ 2 }}  \right\}
+$$
+
+2. Desarrollamos la proyección ortogonal de $t^{3}$ sobre $S$: $P_{S}(t^{3})$.
+También fue determinada en la parte anterior
+$$
+P_{S}(t^{3}) = \frac{3}{5} \cdot t
+$$
+
+3. Determinamos el mínimo de $F$ en $R^{3}$.
+$$
+\begin{align}
+F\left( 0, \frac{3}{5}, 0 \right) &= \int_{-1}^{1} \left( \frac{3}{5} \cdot t - t^{3} \right)^{2} dt \\
+&= \int_{-1}^{1} \frac{9}{25} \cdot t^{2} - \frac{6}{5} \cdot t^{4} + t^{6} dt \\
+&= \frac{9}{25} \cdot \int_{-1}^{1} t^{2} dt - \frac{6}{5} \cdot \int_{-1}^{1} t^{4} dt + \int_{-1}^{1} t^{6} dt \\
+&= \frac{9}{25} \cdot \left( \frac{t^{3}}{3} |_{-1}^{1} \right) - \frac{6}{5} \cdot \left( \frac{t^{5}}{5} |_{-1}^{1} \right) + \frac{t^{7}}{7} |_{-1}^{1} \\
+&= \frac{9}{25} \cdot \frac{2}{3} - \frac{6}{5} \cdot \frac{2}{5} + \frac{2}{7} \\
+&= \frac{8}{175}
+\end{align}
+$$
+
+En conclusión, el mínimo de $F$ en $\mathbb{R}^{3}$ es $\frac{8}{175}$.
+
+---
+## Ejercicio 10
+En cualquier tipo de problema, primero intentamos buscar una solución. En este caso, iremos directamente a buscar una aproximación $\vec{w}$ que minimice la norma $||\vec{w} - \vec{b}||$.
+
+Básicamente, buscamos la proyección ortogonal de $\vec{b}$ sobre el subespacio formado por las columnas de $A$: $P_{S}(\vec{b})$, con $S = [\{ C_{1}(A), C_{2}(A), \dots, C_{n}(A) \}]$
+
+Entonces, procedemos a resolver el problema:
+$$
+\begin{cases}
+25Fi + 10Fo + 15Ch = 150 \\
+30Fi + 45Fo + 30Ch = 220 \\
+40Fi + 35Fo + 20Ch = 210 \\
+25Fi + 20Fo + 45Ch = 170
+\end{cases}
+$$
+De esta manera, podemos expresarlo como el siguiente producto de matrices:
+$$
+\begin{pmatrix}
+25 & 10 & 15 \\
+30 & 45 & 30 \\
+40 & 35 & 20 \\
+25 & 20 & 45
+\end{pmatrix} \cdot \begin{pmatrix}
+Fi \\
+Fo \\
+Ch
+\end{pmatrix} = \begin{pmatrix}
+150 \\
+220 \\
+210 \\
+170
+\end{pmatrix}
+$$
+
+Determinamos el subespacio $S$:
+$$
+S = [\{ (25, 30, 40, 25), (10, 45, 35, 20), (15, 30, 20, 45) \}] = [\{ (5, 6, 8, 5), (2, 9, 7, 4), (3, 6, 4, 9) \}]
+$$
+
+Para encontrar $P_{S}(\vec{b})$, en lugar de seguir los pasos mencionados (que son bastante tediosos), consideraremos otro procedimiento: anteriormente expresamos $A \cdot \vec{X} = \vec{b}$, sistema que sabemos que no tiene solución. Sin embargo, por un teorema presentado en el curso, el sistema $A^{t}A \cdot \vec{X} = A^{t}\vec{b}$ sí tiene solución, y su solución es la solución más próxima, que se corresponde con $P_{S}(\vec{b})$.
+
+Simplificamos las operaciones para que sea más sencillo:
+$$
+\begin{cases}
+25Fi + 10Fo + 15Ch = 150 \\
+30Fi + 45Fo + 30Ch = 220 \\
+40Fi + 35Fo + 20Ch = 210 \\
+25Fi + 20Fo + 45Ch = 170
+\end{cases} \implies \begin{cases}
+5Fi + 2Fo + 3Ch = 30  \\
+6Fi + 9Fo + 6Ch = 44 \\
+8Fi + 7Fo + 4Ch = 42 \\
+5Fi + 4Fo + 9Ch = 34
+\end{cases}
+$$
+$$
+A^{t}A = \begin{pmatrix}
+150 & 140 & 128 \\
+140 & 150 & 124 \\
+128 & 124 & 142
+\end{pmatrix}
+$$
+$$
+A^{t} \cdot \vec{b} = \begin{pmatrix}
+920 \\
+886 \\
+828
+\end{pmatrix}
+$$
+Ahora, procedemos a resolver el sistema correspondiente:
+$$
+\begin{pmatrix}
+150 & 140 & 128 \\
+140 & 150 & 124 \\
+128 & 124 & 142
+\end{pmatrix} \cdot \begin{pmatrix}
+Fi \\
+Fo \\
+Ch
+\end{pmatrix} = \begin{pmatrix}
+920 \\
+886 \\
+828
+\end{pmatrix}
+$$
+$$
+\begin{cases}
+150Fi + 140Fo + 128Ch = 920 \\
+140Fi + 150Fo + 124Ch = 886 \\
+128Fi + 124Fo + 142Ch = 828
+\end{cases} \implies \begin{cases}
+75Fi + 70Fo + 64Ch = 460 \\
+70Fi + 75Fo + 62Ch = 443 \\
+64Fi + 62Fo + 71Ch = 414
+\end{cases}
+$$
+$$
+\left(
+\begin{array}{ccc|c}
+5 & -5 & 2 & 17 \\
+0 & 145 & 34 & 205 \\
+64 & 62 & 71 & 414
+\end{array}
+\right)
+$$
+En definitiva, hay que proseguir con las operaciones, hasta calcular los valores de $Fi$, $Fo$ y $Ch$. Pueden no ser enteros, en cuyo caso tomamos la parte entera de cada valor.
+
+En conclusión:
+$$
+\begin{align}
+&Fi \approx 4.08 \\
+&Fo \approx 1.14 \\
+&Ch \approx 1.15
+\end{align}
+$$
+De esta manera, de la carrera presentada pueden participar 4 autos Fiat, 1 Ford y 1 Chevrolet.
+
+---
+## Ejercicio 11
+### Parte 2
+Expresamos el sistema:
+$$
+\begin{cases}
+\beta = 0 \\
+\alpha + \beta = 1 \\
+3\alpha + \beta = 2 \\
+4\alpha + \beta = 5
+\end{cases}
+$$
+$$
+A \cdot \vec{X} = \vec{b} \implies \begin{pmatrix}
+0 & 1 \\
+1 & 1 \\
+3 & 1 \\
+4 & 1
+\end{pmatrix} \cdot \begin{pmatrix}
+\alpha \\
+\beta
+\end{pmatrix} = \begin{pmatrix}
+0 \\
+1 \\
+2 \\
+5
+\end{pmatrix}
+$$
+
+Desarrollamos el nuevo sistema compatible $A^{t}A \cdot \vec{X} = A^{t} \cdot \vec{b}$:
+$$
+A^{t}A = \begin{pmatrix}
+26 & 8 \\
+8 & 4
+\end{pmatrix}
+$$
+$$
+A^{t} \cdot \vec{b} = \begin{pmatrix}
+27 \\
+8
+\end{pmatrix}
+$$
+Entonces, analizamos el siguiente sistema:
+$$
+\begin{pmatrix}
+26 & 8 \\
+8 & 4
+\end{pmatrix} \cdot \begin{pmatrix}
+\alpha \\
+\beta
+\end{pmatrix} = \begin{pmatrix}
+27 \\
+8
+\end{pmatrix}
+$$
+$$
+\begin{cases}
+26\alpha + 8\beta = 27 \\
+8\alpha + 4\beta = 8
+\end{cases} \implies 2\alpha + \beta = 2 \implies 10\alpha = 11 \implies \alpha = \frac{11}{10} \implies \beta = 2 - \frac{11}{5} = -\frac{1}{5}
+$$
+
+En conclusión, la recta que mejor se aproxima a los datos presentados es
+$$
+y = \frac{11}{10}t - \frac{1}{5}
+$$
+
+### Parte 3
+Expresamos el sistema:
+$$
+\begin{cases}
+\gamma = 0 \\
+\alpha + \beta + \gamma = 1 \\
+9\alpha + 3\beta + \gamma = 2 \\
+16\alpha + 4\beta + \gamma = 5
+\end{cases}
+$$
+$$
+A \cdot \vec{X} = \vec{b} \implies \begin{pmatrix}
+0 & 0 & 1 \\
+1 & 1 & 1 \\
+9 & 3 & 1 \\
+16 & 4 & 1
+\end{pmatrix} \cdot \begin{pmatrix}
+\alpha \\
+\beta \\
+\gamma
+\end{pmatrix} = \begin{pmatrix}
+0 \\
+1 \\
+2 \\
+5
+\end{pmatrix}
+$$
+
+Desarrollamos el nuevo sistema compatible $A^{t}A \cdot \vec{X} = A^{t} \cdot \vec{b}$:
+$$
+A^{t}A = \begin{pmatrix}
+338 & 92 & 26 \\
+92 & 26 & 8 \\
+26 & 8 & 4
+\end{pmatrix}
+$$
+$$
+A^{t} \cdot \vec{b} = \begin{pmatrix}
+99 \\
+27 \\
+8
+\end{pmatrix}
+$$
+Entonces, analizamos el siguiente sistema:
+$$
+\begin{pmatrix}
+338 & 92 & 26 \\
+92 & 26 & 8 \\
+26 & 8 & 4
+\end{pmatrix} \cdot \begin{pmatrix}
+\alpha \\
+\beta \\
+\gamma
+\end{pmatrix} = \begin{pmatrix}
+99 \\
+27 \\
+8
+\end{pmatrix}
+$$
+$$
+\begin{cases}
+338\alpha + 92\beta + 26\gamma = 99 \\
+92\alpha + 26\beta + 8\gamma = 27 \\
+26\alpha + 8\beta + 4\gamma = 8
+\end{cases}
+$$
+$$
+\left(
+\begin{array}{ccc|c}
+0 & 0 & 1 & \frac{3}{10} \\
+0 & 1 & 0 & -\frac{7}{30} \\
+1 & 0 & 0 & \frac{1}{3}
+\end{array}
+\right)
+$$
+
+En conclusión, la parábola que mejor se aproxima a los datos presentados es
+$$
+y = \frac{1}{3}t^{2} - \frac{7}{30}t + \frac{3}{10}
+$$
